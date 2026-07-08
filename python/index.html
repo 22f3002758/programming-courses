@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Programming - IITM BS Degree</title>
+  <meta name="description" content="Course information for BSCS1002 Python Programming in the IIT Madras BS Degree.">
+  <style>
+    :root {
+      --bg: #f8f8fc;
+      --paper: #ffffff;
+      --band: #f0f3fa;
+      --ink: #172033;
+      --muted: #5d687c;
+      --line: #dce2ee;
+      --blue: #1a73e8;
+      --blue-dark: #1557ad;
+      --green: #1f8f5f;
+      --amber: #b56b00;
+      --red: #c33f3f;
+      --shadow: 0 18px 60px rgba(23, 32, 51, 0.08);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      color: var(--blue-dark);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(220, 226, 238, 0.85);
+      background: rgba(248, 248, 252, 0.92);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px 18px;
+      font-size: 0.86rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .hero {
+      min-height: calc(82vh - 64px);
+      display: grid;
+      align-items: center;
+      padding: 48px 0 28px;
+      background:
+        linear-gradient(90deg, rgba(26, 115, 232, 0.08) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(26, 115, 232, 0.08) 1px, transparent 1px),
+        var(--bg);
+      background-size: 42px 42px;
+    }
+
+    .hero-inner,
+    .section-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+      align-items: center;
+      gap: 40px;
+    }
+
+    .eyebrow,
+    .label {
+      margin: 0 0 14px;
+      color: var(--blue);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Fraunces, Georgia, "Times New Roman", serif;
+      line-height: 1.05;
+      letter-spacing: 0;
+      color: var(--ink);
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(2.4rem, 5.4vw, 4.8rem);
+      font-weight: 800;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(1.9rem, 3.2vw, 3rem);
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+    }
+
+    p {
+      margin: 0 0 1.1rem;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin-top: 18px;
+      color: #39465c;
+      font-size: clamp(1.15rem, 2vw, 1.42rem);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.93rem;
+      font-weight: 750;
+      text-decoration: none;
+      box-shadow: 0 8px 26px rgba(23, 32, 51, 0.06);
+    }
+
+    .button.primary {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+    }
+
+    .course-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .terminal-top {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #f7f9fd;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--line);
+    }
+
+    .dot:nth-child(1) { background: var(--red); }
+    .dot:nth-child(2) { background: var(--amber); }
+    .dot:nth-child(3) { background: var(--green); }
+
+    .course-card-body {
+      padding: 20px;
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .meta-list li {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meta-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .meta-key {
+      color: var(--muted);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .meta-value {
+      font-weight: 720;
+      line-height: 1.45;
+    }
+
+    section {
+      padding: 48px 0;
+    }
+
+    section:nth-of-type(even) {
+      background: var(--band);
+    }
+
+    .content {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .wide {
+      max-width: 980px;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .feature,
+    .week,
+    .support-card,
+    .resource {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 18px;
+      box-shadow: 0 12px 34px rgba(23, 32, 51, 0.05);
+    }
+
+    .feature strong,
+    .week strong,
+    .support-card strong,
+    .resource strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .feature p,
+    .week p,
+    .support-card p,
+    .resource p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.62;
+    }
+
+    .flowchart {
+      display: grid;
+      gap: 8px;
+      margin-top: 18px;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.88rem;
+    }
+
+    .flow-row {
+      display: grid;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .flow-row.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .flow-group {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.66);
+      box-shadow: 0 10px 30px rgba(23, 32, 51, 0.04);
+    }
+
+    .flow-group-title {
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .flow-node {
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--blue);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(23, 32, 51, 0.05);
+    }
+
+    .flow-node.start,
+    .flow-node.merge {
+      max-width: 620px;
+      margin: 0 auto;
+      width: 100%;
+      text-align: center;
+    }
+
+    .flow-title {
+      display: block;
+      color: var(--ink);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .flow-detail {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .flow-arrow {
+      display: grid;
+      place-items: center;
+      min-height: 28px;
+      color: var(--blue);
+      font-size: 1.4rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .flow-split,
+    .flow-join {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      color: var(--blue);
+      font-size: 1.3rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .video-card {
+      display: grid;
+      gap: 12px;
+      margin: 22px 0 20px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--blue);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .video-card .button {
+      justify-self: start;
+    }
+
+    .concept-list {
+      display: grid;
+      gap: 10px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .concept-list li {
+      border-left: 4px solid var(--blue);
+      background: var(--paper);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .phase {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 14px;
+    }
+
+    .phase-title {
+      position: sticky;
+      top: 96px;
+      align-self: start;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--muted);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .weeks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .week-num {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      margin-bottom: 8px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(26, 115, 232, 0.1);
+      color: var(--blue);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .callout {
+      margin: 18px 0;
+      padding: 16px;
+      border: 1px solid rgba(26, 115, 232, 0.22);
+      border-left: 5px solid var(--blue);
+      border-radius: var(--radius);
+      background: rgba(26, 115, 232, 0.07);
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    .formula {
+      margin: 18px 0;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: #101827;
+      color: #f8fbff;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: clamp(0.9rem, 2vw, 1.04rem);
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      margin: 18px 0;
+      border-collapse: collapse;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(23, 32, 51, 0.05);
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #eef4ff;
+      color: var(--ink);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .footer {
+      padding: 28px 0 36px;
+      border-top: 1px solid var(--line);
+      background: var(--ink);
+      color: #d9e0ee;
+    }
+
+    .footer .section-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .footer p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .footer a {
+      color: white;
+    }
+
+    @media (max-width: 860px) {
+      body {
+        font-size: 16px;
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+        gap: 10px;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 40px;
+      }
+
+      .hero-grid,
+      .phase {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid,
+      .weeks,
+      .resource-grid,
+      .flow-row.two,
+      .flow-split,
+      .flow-join {
+        grid-template-columns: 1fr;
+      }
+
+      .phase-title {
+        position: static;
+      }
+
+      section {
+        padding: 40px 0;
+      }
+
+      .footer .section-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 560px) {
+      h1 {
+        font-size: 3rem;
+      }
+
+      .meta-list li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      th,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      th {
+        display: none;
+      }
+
+      td {
+        border-bottom: 0;
+        padding-bottom: 6px;
+      }
+
+      tr {
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="mark">py</span> BSCS1002</a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#support">Support</a>
+        <a href="#resources">Resources</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner hero-grid">
+        <div>
+          <p class="eyebrow">IIT Madras BS Degree</p>
+          <h1 id="hero-title">Python Programming</h1>
+          <p class="lead">A community-driven overview of the introductory Python programming curriculum, peer mentorship structures, assessment architecture, and foundational data science readiness.</p>
+          <div class="hero-actions" aria-label="Page shortcuts">
+            <a class="button primary" href="#roadmap">Browse Course Syllabus</a>
+            <a class="button" href="#lecture">Watch Sample Lecture</a>
+            <a class="button" href="#support">Academic Support</a>
+          </div>
+        </div>
+
+        <aside class="course-card" aria-label="Course metadata">
+          <div class="terminal-top" aria-hidden="true">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="course-card-body">
+            <p class="label">Course Metadata</p>
+            <ul class="meta-list">
+              <li><span class="meta-key">Course ID</span><span class="meta-value">BSCS1002</span></li>
+              <li><span class="meta-key">Level</span><span class="meta-value">Foundational Level</span></li>
+              <li><span class="meta-key">Credits</span><span class="meta-value">4 Credits</span></li>
+              <li><span class="meta-key">Pre-req</span><span class="meta-value">BSCS1001 - Computational Thinking</span></li>
+              <li><span class="meta-key">Instructor</span><span class="meta-value">Satyadev Nandakumar, Associate Professor, Department of Computer Science and Engineering, IIT Kanpur</span></li>
+              <li><span class="meta-key">Course Page</span><span class="meta-value"><a href="https://study.iitm.ac.in/ds/course_pages/BSCS1002.html" target="_blank" rel="noopener noreferrer">BSCS1002 official page</a></span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="overview" aria-labelledby="overview-title">
+      <div class="section-inner content">
+        <p class="eyebrow">Course Philosophy</p>
+        <h2 id="overview-title">From abstract logic to executable fluency.</h2>
+        <p class="intro">The introductory Python Programming course is the bedrock for the Data Science and Applications curriculum. Students move from Computational Thinking into concrete programmatic execution, writing clean and optimized code that prepares them for data manipulation, object-oriented structuring, and analytical rigor.</p>
+        <div class="feature-grid wide">
+          <article class="feature">
+            <strong>Foundational Python Proficiency</strong>
+            <p>Hands-on mastery of dynamic typing, control structures, sequence parsing, file manipulation, and automated verification loops.</p>
+          </article>
+          <article class="feature">
+            <strong>Advanced Algorithmic Thinking</strong>
+            <p>Structural fluency in recursion, binary search, split-and-conquer processing, and object-oriented design patterns.</p>
+          </article>
+          <article class="feature">
+            <strong>Double-Tiered Skill Validation</strong>
+            <p>Balanced command over programming execution through code sandboxes and technical theory through structured logic debugging.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="curriculum" aria-labelledby="curriculum-title">
+      <div class="section-inner content wide">
+        <p class="eyebrow">Curriculum Positioning</p>
+        <h2 id="curriculum-title">The core building block.</h2>
+        <p class="intro">This course functions as the technical launchpad for advanced tracks across multiple diplomas in the IIT Madras ecosystem.</p>
+        <div class="flowchart" aria-label="Curriculum path flowchart">
+          <div class="flow-node start">
+            <span class="flow-title">Foundational Python Programming</span>
+          </div>
+
+          <div class="flow-split" aria-hidden="true">
+            <span>↓</span>
+            <span>↓</span>
+          </div>
+
+          <div class="flow-row two">
+            <div class="flow-group">
+              <div class="flow-group-title">Diploma in Programming</div>
+              <div class="flow-node">
+                <span class="flow-title">MAD-1 (Modern App Dev I)</span>
+                <span class="flow-detail">Flask Backend, APIs</span>
+              </div>
+              <div class="flow-node">
+                <span class="flow-title">MAD-2 (Modern App Dev II)</span>
+                <span class="flow-detail">Full-Stack, Production</span>
+              </div>
+            </div>
+
+            <div class="flow-group">
+              <div class="flow-group-title">Diploma in Data Science</div>
+              <div class="flow-node">
+                <span class="flow-title">MLP (Machine Learning)</span>
+                <span class="flow-detail">Scikit-Learn, Modeling</span>
+              </div>
+              <div class="flow-node">
+                <span class="flow-title">TDS (Tools in Data Science)</span>
+                <span class="flow-detail">Advanced Pandas, Pipelines</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-join" aria-hidden="true">
+            <span>↓</span>
+            <span>↓</span>
+          </div>
+
+          <div class="flow-group">
+            <div class="flow-group-title">Degree Level</div>
+            <div class="flow-node merge">
+              <span class="flow-title">SE (Software Engineering Ecosystem)</span>
+              <span class="flow-detail">Agile Architecture, System Design, Best Practices</span>
+            </div>
+            <div class="flow-node merge">
+              <span class="flow-title">DLP (Deep Learning Practice)</span>
+              <span class="flow-detail">Neural Networks, Computer Vision, PyTorch</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lecture" aria-labelledby="lecture-title">
+      <div class="section-inner content">
+        <p class="eyebrow">Sample Lecture Case Study</p>
+        <h2 id="lecture-title">Strings, index tracking, and cryptography.</h2>
+        <p class="intro">Week 2 Lecture 2.7 connects abstract mathematical concepts to working code through string manipulation and a Caesar cipher.</p>
+        <div class="video-card">
+          <p class="label">Lecture 2.7</p>
+          <h3>L20: An interesting cipher | more on strings | programming in python</h3>
+          <p>Watch the sample session directly on YouTube to avoid embedded player restrictions.</p>
+          <a class="button primary" href="https://www.youtube.com/watch?v=oxFYdHVNpg8">Watch on YouTube</a>
+        </div>
+        <ul class="concept-list">
+          <li><strong>String index boundaries:</strong> understanding indexing limits and handling beginner bugs such as <code>IndexError: string index out of range</code>.</li>
+          <li><strong>Modulo rotation:</strong> using <code>i % 26</code> to wrap alphabet positions cleanly from Z back to A.</li>
+          <li><strong>Variables:</strong> moving from hardcoded shift numbers to dynamic key variables such as <code>k</code>.</li>
+          <li><strong>Caesar cipher construction:</strong> using concatenation and <code>.index()</code> to transform text payloads step by step.</li>
+          <li><strong>Motivating automation:</strong> showing why repetitive manual transformations lead naturally into loops.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-inner content wide">
+        <p class="eyebrow">12-Week Learning Journey</p>
+        <h2 id="roadmap-title">A milestone roadmap from coding literacy to data-ready structure.</h2>
+        <p class="intro">The curriculum moves students through foundations, modularity, collection mappings, file I/O, OOP, and data structuring foundations.</p>
+
+        <div class="timeline">
+          <div class="phase">
+            <div class="phase-title">Phase 1<br>Weeks 1-4<br>Foundations & Algorithmic Logic</div>
+            <div class="weeks">
+              <article class="week"><span class="week-num">Week 1</span><strong>Intros, Variables, & Primitive Operations</strong><p>Sandbox execution, variables, input handlers, data types, literals, expressions, and string syntax baselines.</p></article>
+              <article class="week"><span class="week-num">Week 2</span><strong>Conditional Branching & Sequence Tokens</strong><p>Dynamic typing, quote escaping, string methods, branching, and importing native library components.</p></article>
+              <article class="week"><span class="week-num">Week 3</span><strong>Loops, Control Breaks, & Formatted Output</strong><p>While loops, for loops, <code>range()</code>, nested control structures, break, continue, and pass.</p></article>
+              <article class="week"><span class="week-num">Week 4</span><strong>Lists, Sequence Search, & Array Operations</strong><p>Lists, Birthday Paradox simulations, naive search, sorting, matrices, and dot products.</p></article>
+            </div>
+          </div>
+
+          <div class="phase">
+            <div class="phase-title">Phase 2<br>Weeks 5-8<br>Modularity & Collection Mappings</div>
+            <div class="weeks">
+              <article class="week"><span class="week-num">Week 5</span><strong>Functions, Variable Scope, & Recursion</strong><p>Custom function blocks, scope boundaries, parameter passing, transformations, and recursion introductions.</p></article>
+              <article class="week"><span class="week-num">Week 6</span><strong>Collections & Structural Lookups</strong><p>Dictionaries, sets, tuples, uniqueness bounds, immutable sequence tokens, and nested compound data layouts.</p></article>
+              <article class="week"><span class="week-num">Week 7</span><strong>Content Refresher & Catch-up Window</strong><p>Mid-stream consolidation for cumulative logic structures, debugging bottlenecks, and catch-up coding tasks.</p></article>
+              <article class="week"><span class="week-num">Week 8</span><strong>Advanced Recursion & Dichotomic Search</strong><p>Recursive list processes, recursive sorting workflows, binary search frameworks, and lookup complexity.</p></article>
+            </div>
+          </div>
+
+          <div class="phase">
+            <div class="phase-title">Phase 3<br>Weeks 9-12<br>File I/O, OOP, & Data Foundations</div>
+            <div class="weeks">
+              <article class="week"><span class="week-num">Week 9</span><strong>Big File Processing & Matrix Analytics Intro</strong><p>File streaming, large dataset processing, ciphers, genetic sequence tracking, and Pandas DataFrame indexing.</p></article>
+              <article class="week"><span class="week-num">Week 10</span><strong>Object-Oriented Programming & Data Visuals</strong><p>Classes, objects, attributes, inheritance, method overriding, NumPy, and Matplotlib plotting.</p></article>
+              <article class="week"><span class="week-num">Week 11</span><strong>Error Resiliency & Functional Patterns</strong><p>Try-except blocks and functional tools such as map, filter, and zip.</p></article>
+              <article class="week"><span class="week-num">Week 12</span><strong>Final Integration Window</strong><p>Course-level synthesis and exam readiness across the full Python programming footprint.</p></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assessment" aria-labelledby="assessment-title">
+      <div class="section-inner content">
+        <p class="eyebrow">Assessment Architecture</p>
+        <h2 id="assessment-title">Manual code assembly meets abstract programming logic.</h2>
+        <p class="intro">To maintain world-class professional markers, the assessment strategy strictly challenges both concrete manual code assembly and abstract programming logic.</p>
+
+        <h3>Weekly accountability checkpoints</h3>
+        <ul class="concept-list">
+          <li><strong>Graded Assignments (Theory Focus):</strong> weekly assessments explicitly testing abstract parsing competence, including variable tracing, logical defect detection, syntax output prediction, and algorithmic constraints.</li>
+          <li><strong>Graded Programming Assignments (GrPAs):</strong> interactive sandbox tasks evaluated through automated execution engines checking functional logic against invisible runtime test profiles.</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>Guided AI integration:</strong> the programming assignment portal includes an embedded pedagogical AI guide tuned to help students brainstorm, trace variables, and think structurally. Students may use the portal AI for logical breakthroughs and peer discussion for high-level concepts, but final source code must be compiled individually from self-conceived logic.</p>
+        </div>
+
+        <h3>Examination eligibility gates</h3>
+        <ul class="concept-list">
+          <li><strong>To Unlock OPPE 1:</strong> pass the System Compatibility Test and log an individual average GrPA performance score of at least 40/100 across every individual week from Week 1 to Week 4.</li>
+          <li><strong>To Unlock OPPE 2:</strong> pass the SCT, maintain a weekly GrPA validation of at least 40/100 across Weeks 5 through 8, and hold an overall evaluation average of at least 40/100 across the best 5 of the first 7 weekly evaluations.</li>
+          <li><strong>To Unlock the Final End-Term Exam:</strong> achieve an average evaluation performance of at least 40/100 across the best 5 of the first 7 assignment cycles and successfully unlock at least one of the two live programming OPPE evaluations.</li>
+        </ul>
+
+        <p>A final course mark eligibility requires attending the Final End-Term Examination and registering a distinct coding benchmark score of at least 40/100 inside at least one proctored coding lab, OPPE1 or OPPE2.</p>
+
+        <div class="formula">Final Score = 0.15(Quiz 1) + 0.40(Final Exam) + 0.25(Max(OPPE1, OPPE2)) + 0.20(Min(OPPE1, OPPE2))</div>
+
+        <ul class="concept-list">
+          <li><strong>Quiz 1:</strong> an in-center, invigilated theory quiz checking foundational algorithmic architecture concepts across Weeks 1-4.</li>
+          <li><strong>Final Exam:</strong> an in-center comprehensive evaluation measuring conceptual theory and data scaling analysis loops across the full Weeks 1-12 footprint.</li>
+          <li><strong>OPPE1 & OPPE2:</strong> proctored programming exams evaluating standalone, real-time code execution speed and correctness under zero-assistance conditions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="support" aria-labelledby="support-title">
+      <div class="section-inner content wide">
+        <p class="eyebrow">Academic Scale & Peer Support</p>
+        <h2 id="support-title">A structured mentoring system for a massive technical course.</h2>
+        <p class="intro">The curriculum features live instructor sessions, dedicated TA sessions, a 24/7 discussion forum, and localized peer support through course buddies.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Role / Session Type</th>
+              <th>Frequency & Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Instructor Live Sessions</strong></td>
+              <td>3 sessions per week for core learning analytics, macro-level conceptual doubts, and algorithmic problem sets.</td>
+            </tr>
+            <tr>
+              <td><strong>TA Interactive Sessions</strong></td>
+              <td>3 sessions per week for weekly graded frameworks, syntax debugging, and office hours.</td>
+            </tr>
+            <tr>
+              <td><strong>Discourse Forum Platform</strong></td>
+              <td>Active 24/7 portal where students, instructors, and TAs discuss queries, logic, and syntax topics.</td>
+            </tr>
+            <tr>
+              <td><strong>Course Buddies</strong></td>
+              <td>Localized group support for coding assignments, logic debugging, and focused peer reviews.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="resources" aria-labelledby="resources-title">
+      <div class="section-inner content wide">
+        <p class="eyebrow">Curated Core Readings & Resources</p>
+        <h2 id="resources-title">Tools for building deeply logical Python developers.</h2>
+        <div class="resource-grid">
+          <article class="resource">
+            <strong>Python for Everybody</strong>
+            <p>Charles R. Severance, Shroff Publishers, ISBN 9789352136278. The book PDF is available at <a href="http://do1.dr-chuck.com/pythonlearn/EN_us/pythonlearn.pdf">pythonlearn.pdf</a>.</p>
+          </article>
+          <article class="resource">
+            <strong>PyPod Programming Docs</strong>
+            <p>Curriculum companion logs and references at <a href="https://pypod.github.io/">pypod.github.io</a>.</p>
+          </article>
+          <article class="resource">
+            <strong>VS Code / PyCharm</strong>
+            <p>Standard local environments for script execution and advanced line-by-line debugging.</p>
+          </article>
+          <article class="resource">
+            <strong>Google Colab & Python Visualizer</strong>
+            <p>Cloud scratchpads and visual memory tracing tools for immediate execution and step-by-step reasoning.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="section-inner">
+      <p>Python Programming - IITM BS Degree. Created By Tarika Subhash Hedaoo.</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>

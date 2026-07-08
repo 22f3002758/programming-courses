@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programming Courses In BS Program</title>
+  <meta name="description" content="Course directory for programming courses in the IIT Madras BS Program.">
+  <style>
+    :root {
+      --bg: #f8f8fc;
+      --paper: #ffffff;
+      --ink: #172033;
+      --muted: #5d687c;
+      --line: #dce2ee;
+      --blue: #1a73e8;
+      --blue-dark: #1557ad;
+      --green: #1f8f5f;
+      --shadow: 0 18px 60px rgba(23, 32, 51, 0.08);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(90deg, rgba(26, 115, 232, 0.07) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(26, 115, 232, 0.07) 1px, transparent 1px),
+        var(--bg);
+      background-size: 44px 44px;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 44px 0 72px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 54px;
+      margin-bottom: 56px;
+      border-bottom: 1px solid rgba(220, 226, 238, 0.9);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 18px;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius);
+      background: var(--blue);
+      color: white;
+      font-weight: 900;
+    }
+
+    .meta {
+      margin: 0;
+      padding-bottom: 18px;
+      color: var(--muted);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      max-width: 780px;
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--blue);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      color: var(--ink);
+      font-family: Fraunces, Georgia, "Times New Roman", serif;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 850px;
+      font-size: clamp(2.3rem, 5.6vw, 4.6rem);
+      font-weight: 800;
+    }
+
+    .lead {
+      max-width: 690px;
+      margin: 18px 0 0;
+      color: #39465c;
+      font-size: clamp(1.1rem, 2vw, 1.32rem);
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .course-card {
+      display: grid;
+      gap: 18px;
+      min-height: 260px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .course-card:hover,
+    .course-card:focus-visible {
+      border-color: rgba(26, 115, 232, 0.45);
+      box-shadow: 0 22px 70px rgba(23, 32, 51, 0.12);
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(31, 143, 95, 0.1);
+      color: var(--green);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      margin-top: 4px;
+      font-size: 2rem;
+    }
+
+    .course-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .details {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.82rem;
+    }
+
+    .action {
+      align-self: end;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: var(--radius);
+      background: var(--blue);
+      color: white;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .footer {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        padding-top: 28px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 40px;
+      }
+
+      .brand,
+      .meta {
+        padding-bottom: 14px;
+      }
+
+      .course-card {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="mark">BS</span> Course Directory</a>
+      <p class="meta">IIT Madras BS Program</p>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Programming Track</p>
+      <h1 id="page-title">Programming Courses In BS Program</h1>
+      <p class="lead">Navigate course pages from one place. This directory is structured so new programming course guides can be added as separate pages without changing the overall flow.</p>
+    </section>
+
+    <section aria-labelledby="courses-title">
+      <p class="eyebrow">Available Courses</p>
+      <h2 id="courses-title">Course pages</h2>
+
+      <div class="courses">
+        <a class="course-card" href="python/">
+          <div class="card-top">
+            <div>
+              <p class="eyebrow">BSCS1002</p>
+              <h2 class="card-title">Python Programming</h2>
+            </div>
+            <span class="tag">Live</span>
+          </div>
+          <p>Course information, curriculum roadmap, assessment architecture, academic support, and resources for the foundational Python programming course.</p>
+          <ul class="details">
+            <li>Level: Foundational</li>
+            <li>Credits: 4</li>
+            <li>Pre-requisite: Computational Thinking</li>
+          </ul>
+          <span class="action">Open Python Page</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Created By Tarika Subhash Hedaoo.</p>
+    </footer>
+  </main>
+</body>
+</html>
