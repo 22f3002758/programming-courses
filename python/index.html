@@ -535,6 +535,128 @@
       overflow-x: auto;
     }
 
+    .exam-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+      margin: 20px 0;
+      align-items: center;
+    }
+
+    .exam-step {
+      position: relative;
+      min-height: 96px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: 0 12px 34px rgba(23, 32, 51, 0.05);
+    }
+
+    .exam-step:not(:last-child)::after {
+      content: "->";
+      position: absolute;
+      top: 50%;
+      right: -24px;
+      z-index: 1;
+      color: var(--blue);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-weight: 900;
+      transform: translateY(-50%);
+    }
+
+    .exam-step strong {
+      display: block;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .exam-step span {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .exam-arrow {
+      display: none;
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .screenshot-card {
+      position: relative;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(23, 32, 51, 0.05);
+    }
+
+    .screenshot-card > img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .screenshot-popover {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background: rgba(16, 24, 39, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease;
+    }
+
+    .screenshot-popover img {
+      width: min(82vw, 1080px);
+      max-height: 78vh;
+      object-fit: contain;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.35);
+    }
+
+    .screenshot-card:hover .screenshot-popover,
+    .screenshot-card:focus-within .screenshot-popover {
+      opacity: 1;
+    }
+
+    .screenshot-placeholder {
+      display: grid;
+      place-items: center;
+      min-height: 210px;
+      padding: 18px;
+      background:
+        linear-gradient(90deg, rgba(26, 115, 232, 0.08) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(26, 115, 232, 0.08) 1px, transparent 1px),
+        #f7f9fd;
+      background-size: 24px 24px;
+      color: var(--muted);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .screenshot-caption {
+      margin: 0;
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
     table {
       width: 100%;
       margin: 18px 0;
@@ -625,10 +747,23 @@
       .feature-grid,
       .weeks,
       .resource-grid,
+      .screenshot-grid,
+      .exam-flow,
       .flow-row.two,
       .flow-split,
       .flow-join {
         grid-template-columns: 1fr;
+      }
+
+      .exam-step {
+        min-height: auto;
+      }
+
+      .exam-step:not(:last-child)::after {
+        position: static;
+        display: block;
+        margin-top: 10px;
+        transform: none;
       }
 
       .phase-title {
@@ -699,11 +834,11 @@
         <div>
           <p class="eyebrow">IIT Madras BS Degree</p>
           <h1 id="hero-title">Python Programming</h1>
-          <p class="lead">A community-driven overview of the introductory Python programming curriculum, peer mentorship structures, assessment architecture, and foundational data science readiness.</p>
+          <p class="lead">An overview of the Python Programming course, including the syllabus, assessments, support sessions, and resources.</p>
           <div class="hero-actions" aria-label="Page shortcuts">
-            <a class="button primary" href="#roadmap">Browse Course Syllabus</a>
-            <a class="button" href="#lecture">Watch Sample Lecture</a>
-            <a class="button" href="#support">Academic Support</a>
+            <a class="button primary" href="#roadmap">View syllabus</a>
+            <a class="button" href="#lecture">Watch sample lecture</a>
+            <a class="button" href="#support">View support</a>
           </div>
         </div>
 
@@ -714,13 +849,13 @@
             <span class="dot"></span>
           </div>
           <div class="course-card-body">
-            <p class="label">Course Metadata</p>
+            <p class="label">Course details</p>
             <ul class="meta-list">
               <li><span class="meta-key">Course ID</span><span class="meta-value">BSCS1002</span></li>
-              <li><span class="meta-key">Level</span><span class="meta-value">Foundational Level</span></li>
-              <li><span class="meta-key">Credits</span><span class="meta-value">4 Credits</span></li>
+              <li><span class="meta-key">Level</span><span class="meta-value">Foundational level</span></li>
+              <li><span class="meta-key">Credits</span><span class="meta-value">4 credits</span></li>
               <li><span class="meta-key">Pre-req</span><span class="meta-value">BSCS1001 - Computational Thinking</span></li>
-              <li><span class="meta-key">Instructor</span><span class="meta-value">Satyadev Nandakumar, Associate Professor, Department of Computer Science and Engineering, IIT Kanpur</span></li>
+              <li><span class="meta-key">Instructor</span><span class="meta-value">Satyadev Nandakumar, Professor, Department of Computer Science and Engineering, IIT Kanpur</span></li>
               <li><span class="meta-key">Course Page</span><span class="meta-value"><a href="https://study.iitm.ac.in/ds/course_pages/BSCS1002.html" target="_blank" rel="noopener noreferrer">BSCS1002 official page</a></span></li>
             </ul>
           </div>
@@ -730,21 +865,21 @@
 
     <section id="overview" aria-labelledby="overview-title">
       <div class="section-inner content">
-        <p class="eyebrow">Course Philosophy</p>
-        <h2 id="overview-title">From abstract logic to executable fluency.</h2>
-        <p class="intro">The introductory Python Programming course is the bedrock for the Data Science and Applications curriculum. Students move from Computational Thinking into concrete programmatic execution, writing clean and optimized code that prepares them for data manipulation, object-oriented structuring, and analytical rigor.</p>
+        <p class="eyebrow">Course overview</p>
+        <h2 id="overview-title">What this course covers</h2>
+        <p class="intro">Python Programming is the next course after Computational Thinking. Students learn to write Python programs, debug code, work with files, use functions, and prepare for later courses that use data and applications.</p>
         <div class="feature-grid wide">
           <article class="feature">
-            <strong>Foundational Python Proficiency</strong>
-            <p>Hands-on mastery of dynamic typing, control structures, sequence parsing, file manipulation, and automated verification loops.</p>
+            <strong>Python basics</strong>
+            <p>Variables, data types, conditions, loops, strings, lists, files, and basic program structure.</p>
           </article>
           <article class="feature">
-            <strong>Advanced Algorithmic Thinking</strong>
-            <p>Structural fluency in recursion, binary search, split-and-conquer processing, and object-oriented design patterns.</p>
+            <strong>Problem solving</strong>
+            <p>Functions, recursion, searching, sorting, dictionaries, sets, and step-by-step debugging.</p>
           </article>
           <article class="feature">
-            <strong>Double-Tiered Skill Validation</strong>
-            <p>Balanced command over programming execution through code sandboxes and technical theory through structured logic debugging.</p>
+            <strong>Assessment practice</strong>
+            <p>Theory questions check understanding. Programming questions check whether the code works.</p>
           </article>
         </div>
       </div>
@@ -752,9 +887,9 @@
 
     <section id="curriculum" aria-labelledby="curriculum-title">
       <div class="section-inner content wide">
-        <p class="eyebrow">Curriculum Positioning</p>
-        <h2 id="curriculum-title">The core building block.</h2>
-        <p class="intro">This course functions as the technical launchpad for advanced tracks across multiple diplomas in the IIT Madras ecosystem.</p>
+        <p class="eyebrow">Where it fits</p>
+        <h2 id="curriculum-title">How this course connects to later courses</h2>
+        <p class="intro">Python is used in later programming, data science, and degree-level courses. This diagram shows the usual path.</p>
         <div class="flowchart" aria-label="Curriculum path flowchart">
           <div class="flow-node start">
             <span class="flow-title">Foundational Python Programming</span>
@@ -770,11 +905,11 @@
               <div class="flow-group-title">Diploma in Programming</div>
               <div class="flow-node">
                 <span class="flow-title">MAD-1 (Modern App Dev I)</span>
-                <span class="flow-detail">Flask Backend, APIs</span>
+                <span class="flow-detail">Flask, back-end basics, APIs</span>
               </div>
               <div class="flow-node">
                 <span class="flow-title">MAD-2 (Modern App Dev II)</span>
-                <span class="flow-detail">Full-Stack, Production</span>
+                <span class="flow-detail">Full-stack application work</span>
               </div>
             </div>
 
@@ -782,11 +917,11 @@
               <div class="flow-group-title">Diploma in Data Science</div>
               <div class="flow-node">
                 <span class="flow-title">MLP (Machine Learning)</span>
-                <span class="flow-detail">Scikit-Learn, Modeling</span>
+                <span class="flow-detail">Scikit-learn and modelling</span>
               </div>
               <div class="flow-node">
                 <span class="flow-title">TDS (Tools in Data Science)</span>
-                <span class="flow-detail">Advanced Pandas, Pipelines</span>
+                <span class="flow-detail">Pandas and data workflows</span>
               </div>
             </div>
           </div>
@@ -800,11 +935,11 @@
             <div class="flow-group-title">Degree Level</div>
             <div class="flow-node merge">
               <span class="flow-title">SE (Software Engineering Ecosystem)</span>
-              <span class="flow-detail">Agile Architecture, System Design, Best Practices</span>
+              <span class="flow-detail">Software design and project practices</span>
             </div>
             <div class="flow-node merge">
               <span class="flow-title">DLP (Deep Learning Practice)</span>
-              <span class="flow-detail">Neural Networks, Computer Vision, PyTorch</span>
+              <span class="flow-detail">Neural networks, computer vision, and PyTorch</span>
             </div>
           </div>
         </div>
@@ -813,59 +948,58 @@
 
     <section id="lecture" aria-labelledby="lecture-title">
       <div class="section-inner content">
-        <p class="eyebrow">Sample Lecture Case Study</p>
-        <h2 id="lecture-title">Strings, index tracking, and cryptography.</h2>
-        <p class="intro">Week 2 Lecture 2.7 connects abstract mathematical concepts to working code through string manipulation and a Caesar cipher.</p>
+        <p class="eyebrow">Sample lecture</p>
+        <h2 id="lecture-title">Strings, indexes, and a Caesar cipher</h2>
+        <p class="intro">Week 2 Lecture 2.7 shows how string indexing and simple arithmetic can be used to build a Caesar cipher.</p>
         <div class="video-card">
           <p class="label">Lecture 2.7</p>
           <h3>L20: An interesting cipher | more on strings | programming in python</h3>
-          <p>Watch the sample session directly on YouTube to avoid embedded player restrictions.</p>
-          <a class="button primary" href="https://www.youtube.com/watch?v=oxFYdHVNpg8">Watch on YouTube</a>
+          <a class="button primary" href="https://www.youtube.com/watch?v=oxFYdHVNpg8" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
         </div>
         <ul class="concept-list">
           <li><strong>String index boundaries:</strong> understanding indexing limits and handling beginner bugs such as <code>IndexError: string index out of range</code>.</li>
-          <li><strong>Modulo rotation:</strong> using <code>i % 26</code> to wrap alphabet positions cleanly from Z back to A.</li>
+          <li><strong>Modulo:</strong> using <code>i % 26</code> to wrap alphabet positions from Z back to A.</li>
           <li><strong>Variables:</strong> moving from hardcoded shift numbers to dynamic key variables such as <code>k</code>.</li>
-          <li><strong>Caesar cipher construction:</strong> using concatenation and <code>.index()</code> to transform text payloads step by step.</li>
-          <li><strong>Motivating automation:</strong> showing why repetitive manual transformations lead naturally into loops.</li>
+          <li><strong>Caesar cipher:</strong> using concatenation and <code>.index()</code> to change text step by step.</li>
+          <li><strong>Loops:</strong> showing why repeated steps should be automated.</li>
         </ul>
       </div>
     </section>
 
     <section id="roadmap" aria-labelledby="roadmap-title">
       <div class="section-inner content wide">
-        <p class="eyebrow">12-Week Learning Journey</p>
-        <h2 id="roadmap-title">A milestone roadmap from coding literacy to data-ready structure.</h2>
-        <p class="intro">The curriculum moves students through foundations, modularity, collection mappings, file I/O, OOP, and data structuring foundations.</p>
+        <p class="eyebrow">12-week plan</p>
+        <h2 id="roadmap-title">A roadmap to help you navigate the course</h2>
+        <p class="intro">The course starts with basic Python and moves toward functions, collections, files, object-oriented programming, and data handling.</p>
 
         <div class="timeline">
           <div class="phase">
-            <div class="phase-title">Phase 1<br>Weeks 1-4<br>Foundations & Algorithmic Logic</div>
+            <div class="phase-title">Phase 1<br>Weeks 1-4<br>Basics and logic</div>
             <div class="weeks">
-              <article class="week"><span class="week-num">Week 1</span><strong>Intros, Variables, & Primitive Operations</strong><p>Sandbox execution, variables, input handlers, data types, literals, expressions, and string syntax baselines.</p></article>
-              <article class="week"><span class="week-num">Week 2</span><strong>Conditional Branching & Sequence Tokens</strong><p>Dynamic typing, quote escaping, string methods, branching, and importing native library components.</p></article>
-              <article class="week"><span class="week-num">Week 3</span><strong>Loops, Control Breaks, & Formatted Output</strong><p>While loops, for loops, <code>range()</code>, nested control structures, break, continue, and pass.</p></article>
-              <article class="week"><span class="week-num">Week 4</span><strong>Lists, Sequence Search, & Array Operations</strong><p>Lists, Birthday Paradox simulations, naive search, sorting, matrices, and dot products.</p></article>
+              <article class="week"><span class="week-num">Week 1</span><strong>Introduction, variables, and basic operations</strong><p>Running code, variables, input, data types, literals, expressions, and strings.</p></article>
+              <article class="week"><span class="week-num">Week 2</span><strong>Conditions and strings</strong><p>Dynamic typing, quotes, string methods, if-elif-else, and importing libraries.</p></article>
+              <article class="week"><span class="week-num">Week 3</span><strong>Loops and formatted output</strong><p>While loops, for loops, <code>range()</code>, nested loops, break, continue, and pass.</p></article>
+              <article class="week"><span class="week-num">Week 4</span><strong>Lists, search, and arrays</strong><p>Lists, simple simulations, search, sorting, matrices, and dot products.</p></article>
             </div>
           </div>
 
           <div class="phase">
-            <div class="phase-title">Phase 2<br>Weeks 5-8<br>Modularity & Collection Mappings</div>
+            <div class="phase-title">Phase 2<br>Weeks 5-8<br>Functions and collections</div>
             <div class="weeks">
-              <article class="week"><span class="week-num">Week 5</span><strong>Functions, Variable Scope, & Recursion</strong><p>Custom function blocks, scope boundaries, parameter passing, transformations, and recursion introductions.</p></article>
-              <article class="week"><span class="week-num">Week 6</span><strong>Collections & Structural Lookups</strong><p>Dictionaries, sets, tuples, uniqueness bounds, immutable sequence tokens, and nested compound data layouts.</p></article>
-              <article class="week"><span class="week-num">Week 7</span><strong>Content Refresher & Catch-up Window</strong><p>Mid-stream consolidation for cumulative logic structures, debugging bottlenecks, and catch-up coding tasks.</p></article>
-              <article class="week"><span class="week-num">Week 8</span><strong>Advanced Recursion & Dichotomic Search</strong><p>Recursive list processes, recursive sorting workflows, binary search frameworks, and lookup complexity.</p></article>
+              <article class="week"><span class="week-num">Week 5</span><strong>Functions, scope, and recursion</strong><p>Writing functions, variable scope, parameters, return values, and recursion.</p></article>
+              <article class="week"><span class="week-num">Week 6</span><strong>Dictionaries, sets, and tuples</strong><p>Dictionaries, sets, tuples, nested data, and lookups.</p></article>
+              <article class="week"><span class="week-num">Week 7</span><strong>Revision and catch-up</strong><p>Review of earlier topics, debugging practice, and pending coding tasks.</p></article>
+              <article class="week"><span class="week-num">Week 8</span><strong>Recursion and binary search</strong><p>Recursive list problems, recursive sorting, binary search, and lookup cost.</p></article>
             </div>
           </div>
 
           <div class="phase">
-            <div class="phase-title">Phase 3<br>Weeks 9-12<br>File I/O, OOP, & Data Foundations</div>
+            <div class="phase-title">Phase 3<br>Weeks 9-12<br>Files, OOP, and data</div>
             <div class="weeks">
-              <article class="week"><span class="week-num">Week 9</span><strong>Big File Processing & Matrix Analytics Intro</strong><p>File streaming, large dataset processing, ciphers, genetic sequence tracking, and Pandas DataFrame indexing.</p></article>
-              <article class="week"><span class="week-num">Week 10</span><strong>Object-Oriented Programming & Data Visuals</strong><p>Classes, objects, attributes, inheritance, method overriding, NumPy, and Matplotlib plotting.</p></article>
-              <article class="week"><span class="week-num">Week 11</span><strong>Error Resiliency & Functional Patterns</strong><p>Try-except blocks and functional tools such as map, filter, and zip.</p></article>
-              <article class="week"><span class="week-num">Week 12</span><strong>Final Integration Window</strong><p>Course-level synthesis and exam readiness across the full Python programming footprint.</p></article>
+              <article class="week"><span class="week-num">Week 9</span><strong>Files and data tables</strong><p>Reading and writing files, larger datasets, ciphers, sequence tracking, and Pandas DataFrames.</p></article>
+              <article class="week"><span class="week-num">Week 10</span><strong>Object-oriented programming and plots</strong><p>Classes, objects, attributes, inheritance, method overriding, NumPy, and Matplotlib.</p></article>
+              <article class="week"><span class="week-num">Week 11</span><strong>Errors and functional tools</strong><p>Try-except blocks and tools such as map, filter, and zip.</p></article>
+              <article class="week"><span class="week-num">Week 12</span><strong>Final revision</strong><p>Revision and exam preparation across the full course.</p></article>
             </div>
           </div>
         </div>
@@ -873,45 +1007,89 @@
     </section>
 
     <section id="assessment" aria-labelledby="assessment-title">
-      <div class="section-inner content">
-        <p class="eyebrow">Assessment Architecture</p>
-        <h2 id="assessment-title">Manual code assembly meets abstract programming logic.</h2>
-        <p class="intro">To maintain world-class professional markers, the assessment strategy strictly challenges both concrete manual code assembly and abstract programming logic.</p>
+      <div class="section-inner content wide">
+        <p class="eyebrow">Assessments</p>
+        <h2 id="assessment-title">Various assessments within the Python course</h2>
+        <p class="intro">The course has theory assignments, programming assignments, proctored programming exams, a quiz, and an end-term exam.</p>
 
-        <h3>Weekly accountability checkpoints</h3>
+        <h3>Weekly assessments</h3>
         <ul class="concept-list">
-          <li><strong>Graded Assignments (Theory Focus):</strong> weekly assessments explicitly testing abstract parsing competence, including variable tracing, logical defect detection, syntax output prediction, and algorithmic constraints.</li>
-          <li><strong>Graded Programming Assignments (GrPAs):</strong> interactive sandbox tasks evaluated through automated execution engines checking functional logic against invisible runtime test profiles.</li>
+          <li><strong>Graded Assignments (Theory Focus):</strong> weekly questions that check concepts, tracing, output prediction, syntax, and logic.</li>
+          <li><strong>Graded Programming Assignments (Programming Skill Focus):</strong> weekly coding tasks where students write programs and the system checks the output against test cases.</li>
         </ul>
 
-        <div class="callout">
-          <p><strong>Guided AI integration:</strong> the programming assignment portal includes an embedded pedagogical AI guide tuned to help students brainstorm, trace variables, and think structurally. Students may use the portal AI for logical breakthroughs and peer discussion for high-level concepts, but final source code must be compiled individually from self-conceived logic.</p>
+        <div class="screenshot-grid" aria-label="Assessment interface screenshots">
+          <figure class="screenshot-card">
+            <img src="assets/GA.png" alt="Graded Assignment interface showing a multiple-choice theory question and answer options">
+            <div class="screenshot-popover" aria-hidden="true">
+              <img src="assets/GA.png" alt="">
+            </div>
+            <figcaption class="screenshot-caption">Graded Assignment interface for theory questions.</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="assets/GRPA.png" alt="Graded Programming Assignment interface showing a coding question, editor, run button, and submit button">
+            <div class="screenshot-popover" aria-hidden="true">
+              <img src="assets/GRPA.png" alt="">
+            </div>
+            <figcaption class="screenshot-caption">Graded Programming Assignment interface for coding questions.</figcaption>
+          </figure>
         </div>
 
-        <h3>Examination eligibility gates</h3>
+        <div class="callout">
+          <p><strong>Code assistant:</strong> the programming assignment portal includes an AI guide that can help students think through a problem. Students may use it for hints and reasoning, but the final code must be written by the student.</p>
+        </div>
+
+        <h3>System Compatibility Test (SCT)</h3>
+        <p>The SCT checks whether the student's system is ready for proctored programming exams. Students should complete it before OPPE eligibility deadlines.</p>
+        <div class="screenshot-grid" aria-label="SCT screenshots">
+          <figure class="screenshot-card">
+            <img src="assets/sct-start.png" alt="System Compatibility Test start screen with image upload and verify image button">
+            <div class="screenshot-popover" aria-hidden="true">
+              <img src="assets/sct-start.png" alt="">
+            </div>
+            <figcaption class="screenshot-caption">SCT start screen where students upload an image for verification.</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="assets/sct-end.png" alt="System Compatibility Test verification report showing accepted status">
+            <div class="screenshot-popover" aria-hidden="true">
+              <img src="assets/sct-end.png" alt="">
+            </div>
+            <figcaption class="screenshot-caption">SCT result screen showing the verification report.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Exam sequence</h3>
+        <div class="exam-flow" aria-label="Linear exam sequence from Quiz 1 to end-term exam">
+          <div class="exam-step"><strong>Quiz 1</strong><span>Theory quiz based mainly on Weeks 1-4.</span></div>
+          <div class="exam-step"><strong>OPPE 1</strong><span>First proctored programming exam.</span></div>
+          <div class="exam-step"><strong>OPPE 2</strong><span>Second proctored programming exam.</span></div>
+          <div class="exam-step"><strong>End-Term Exam</strong><span>Final in-center exam.</span></div>
+        </div>
+
+        <h3>Eligibility rules</h3>
         <ul class="concept-list">
-          <li><strong>To Unlock OPPE 1:</strong> pass the System Compatibility Test and log an individual average GrPA performance score of at least 40/100 across every individual week from Week 1 to Week 4.</li>
-          <li><strong>To Unlock OPPE 2:</strong> pass the SCT, maintain a weekly GrPA validation of at least 40/100 across Weeks 5 through 8, and hold an overall evaluation average of at least 40/100 across the best 5 of the first 7 weekly evaluations.</li>
-          <li><strong>To Unlock the Final End-Term Exam:</strong> achieve an average evaluation performance of at least 40/100 across the best 5 of the first 7 assignment cycles and successfully unlock at least one of the two live programming OPPE evaluations.</li>
+          <li><strong>To be eligible for OPPE 1:</strong> pass the System Compatibility Test and score at least 40/100 in each GrPA from Week 1 to Week 4.</li>
+          <li><strong>To be eligible for OPPE 2:</strong> pass the SCT, score at least 40/100 in each GrPA from Week 5 to Week 8, and have an average of at least 40/100 in the best 5 of the first 7 weekly evaluations.</li>
+          <li><strong>To be eligible for the End-Term Exam:</strong> have an average of at least 40/100 in the best 5 of the first 7 assignment cycles and be eligible for at least one of OPPE 1 or OPPE 2.</li>
         </ul>
 
-        <p>A final course mark eligibility requires attending the Final End-Term Examination and registering a distinct coding benchmark score of at least 40/100 inside at least one proctored coding lab, OPPE1 or OPPE2.</p>
+        <p>For the final course score to count, students must attend the End-Term Exam and score at least 40/100 in at least one of OPPE 1 or OPPE 2.</p>
 
         <div class="formula">Final Score = 0.15(Quiz 1) + 0.40(Final Exam) + 0.25(Max(OPPE1, OPPE2)) + 0.20(Min(OPPE1, OPPE2))</div>
 
         <ul class="concept-list">
-          <li><strong>Quiz 1:</strong> an in-center, invigilated theory quiz checking foundational algorithmic architecture concepts across Weeks 1-4.</li>
-          <li><strong>Final Exam:</strong> an in-center comprehensive evaluation measuring conceptual theory and data scaling analysis loops across the full Weeks 1-12 footprint.</li>
-          <li><strong>OPPE1 & OPPE2:</strong> proctored programming exams evaluating standalone, real-time code execution speed and correctness under zero-assistance conditions.</li>
+          <li><strong>Quiz 1:</strong> an in-center theory quiz based mainly on Weeks 1-4.</li>
+          <li><strong>Final Exam:</strong> an in-center exam based on the full course.</li>
+          <li><strong>OPPE 1 and OPPE 2:</strong> proctored programming exams where students write and run code independently.</li>
         </ul>
       </div>
     </section>
 
     <section id="support" aria-labelledby="support-title">
       <div class="section-inner content wide">
-        <p class="eyebrow">Academic Scale & Peer Support</p>
-        <h2 id="support-title">A structured mentoring system for a massive technical course.</h2>
-        <p class="intro">The curriculum features live instructor sessions, dedicated TA sessions, a 24/7 discussion forum, and localized peer support through course buddies.</p>
+        <p class="eyebrow">Support</p>
+        <h2 id="support-title">Support available during the course</h2>
+        <p class="intro">Students get live instructor sessions, TA sessions, a discussion forum, and course buddy support.</p>
 
         <table>
           <thead>
@@ -923,19 +1101,19 @@
           <tbody>
             <tr>
               <td><strong>Instructor Live Sessions</strong></td>
-              <td>3 sessions per week for core learning analytics, macro-level conceptual doubts, and algorithmic problem sets.</td>
+              <td>3 sessions per week for concepts, common doubts, and problem solving.</td>
             </tr>
             <tr>
               <td><strong>TA Interactive Sessions</strong></td>
-              <td>3 sessions per week for weekly graded frameworks, syntax debugging, and office hours.</td>
+              <td>3 sessions per week for assignment doubts, syntax issues, debugging, and office hours.</td>
             </tr>
             <tr>
               <td><strong>Discourse Forum Platform</strong></td>
-              <td>Active 24/7 portal where students, instructors, and TAs discuss queries, logic, and syntax topics.</td>
+              <td>Forum where students, instructors, and TAs discuss course questions, logic, and syntax.</td>
             </tr>
             <tr>
               <td><strong>Course Buddies</strong></td>
-              <td>Localized group support for coding assignments, logic debugging, and focused peer reviews.</td>
+              <td>Small-group peer support for coding assignments and debugging.</td>
             </tr>
           </tbody>
         </table>
@@ -944,8 +1122,8 @@
 
     <section id="resources" aria-labelledby="resources-title">
       <div class="section-inner content wide">
-        <p class="eyebrow">Curated Core Readings & Resources</p>
-        <h2 id="resources-title">Tools for building deeply logical Python developers.</h2>
+        <p class="eyebrow">Resources</p>
+        <h2 id="resources-title">Books and tools</h2>
         <div class="resource-grid">
           <article class="resource">
             <strong>Python for Everybody</strong>
@@ -953,15 +1131,15 @@
           </article>
           <article class="resource">
             <strong>PyPod Programming Docs</strong>
-            <p>Curriculum companion logs and references at <a href="https://pypod.github.io/">pypod.github.io</a>.</p>
+            <p>Course companion notes and references at <a href="https://pypod.github.io/">pypod.github.io</a>.</p>
           </article>
           <article class="resource">
             <strong>VS Code / PyCharm</strong>
-            <p>Standard local environments for script execution and advanced line-by-line debugging.</p>
+            <p>Local editors for writing, running, and debugging Python code.</p>
           </article>
           <article class="resource">
             <strong>Google Colab & Python Visualizer</strong>
-            <p>Cloud scratchpads and visual memory tracing tools for immediate execution and step-by-step reasoning.</p>
+            <p>Cloud notebooks and visual tracing tools for running code and understanding program flow.</p>
           </article>
         </div>
       </div>
